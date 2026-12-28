@@ -1,0 +1,25 @@
+# Allow-list: ignore everything, then allow only the code, the built files and the readme.
+/*
+!/.gitignore
+!/README.md
+!/firmware/
+!/mobile/
+!/release/
+!/images/
+
+# Build output
+.pio/
+.vscode/
+build/
+.dart_tool/
+.gradle/
+.idea/
+*.iml
+.flutter-plugins*
+local.properties
+
+# Signing keys and secrets
+*.jks
+*.keystore
+key.properties
+.env
