@@ -25,6 +25,20 @@ Do you keep your passwords in LastPass on your phone, but need to log in on a co
 - A **LilyGO T-Dongle-S3**: a USB stick with a small screen, a light and one button.
 - A computer with **Chrome** or **Edge**, only to prepare the dongle the first time.
 
+### Can I use another board?
+
+It has to be an **ESP32-S3**. Of the common ESP32 chips, it's the only one that can be a USB keyboard and also has Bluetooth.
+
+| Board | Works? | Why |
+| :--- | :--- | :--- |
+| LilyGO T-Dongle-S3 | ✅ Yes | The one LastFill is made for and tested on |
+| Another ESP32-S3 with a screen | 🟠 With changes | Adapt the pins (`firmware/include/config.h`), the screen (`firmware/src/screen.cpp`) and the memory size (`firmware/platformio.ini`), then build it |
+| ESP32-S3 without a screen | 🟠 Not yet | The PIN is only shown on the screen, so you couldn't pair it |
+| Original ESP32, C3, C6 | ❌ No | They can't be a USB keyboard |
+| ESP32-S2 | ❌ No | It has no Bluetooth |
+
+The ready-made `LastFill-dongle.bin` is only for the T-Dongle-S3.
+
 ## 🚀 Set it up (only once)
 
 ### Step 1: Install the app on your phone
@@ -169,3 +183,9 @@ pio run -d firmware
 The keyboard tables come from Unicode CLDR and xkeyboard-config data: `python firmware/tools/gen_keymaps.py`.
 
 </details>
+
+## 📄 License
+
+[MIT](LICENSE): you can use, change and share it if you keep the credit. Parts made by others are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+LastFill is an independent project. It is not made or endorsed by LastPass, LilyGO or Espressif.

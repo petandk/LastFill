@@ -6,6 +6,8 @@
 !/mobile/
 !/release/
 !/images/
+!/LICENSE
+!/THIRD_PARTY_NOTICES.md
 
 # Build output
 .pio/
