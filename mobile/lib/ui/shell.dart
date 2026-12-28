@@ -128,8 +128,11 @@ class _ShellState extends State<Shell> {
   }
 }
 
-/// Flag of the app's language.
-const _flags = {'es': '🇪🇸', 'en': '🇬🇧', 'ru': '🇷🇺'};
+const _languages = {
+  'es': ('🇪🇸', 'Español'),
+  'en': ('🇬🇧', 'English'),
+  'ru': ('🇷🇺', 'Русский'),
+};
 
 class _Header extends StatelessWidget {
   const _Header(
@@ -182,31 +185,23 @@ class _Header extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text(
+                  'LastFill',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: p.text,
+                  ),
+                ),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Row(
-                    spacing: 6,
                     children: [
-                      Text(
-                        'LastFill',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                          color: p.text,
-                        ),
-                      ),
-                      ExcludeSemantics(
-                        child: Text(
-                          _flags[m.settings.lang] ?? '',
-                          style: const TextStyle(fontSize: 15),
-                        ),
-                      ),
+                      for (final MapEntry(key: lang, value: (flag, name))
+                          in _languages.entries)
+                        _flag(lang, flag, name),
                     ],
                   ),
-                ),
-                Text(
-                  m.t('brandSub').toUpperCase(),
-                  style: TextStyle(fontSize: 10, color: p.textDim),
                 ),
               ],
             ),
@@ -254,6 +249,39 @@ class _Header extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _flag(String lang, String flag, String name) {
+    final selected = lang == m.settings.lang;
+    return Semantics(
+      label: name,
+      button: true,
+      selected: selected,
+      excludeSemantics: true,
+      child: GestureDetector(
+        key: Key('language-$lang'),
+        behavior: HitTestBehavior.opaque,
+        onTap: selected || m.sending ? null : () => m.setLanguage(lang),
+        child: Padding(
+          padding: const EdgeInsets.only(top: 4, right: 4, bottom: 4),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+            decoration: BoxDecoration(
+              color: selected ? p.surface : null,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(
+                color: selected ? p.accent : Colors.transparent,
+                width: 1.5,
+              ),
+            ),
+            child: Opacity(
+              opacity: selected ? 1 : 0.45,
+              child: Text(flag, style: const TextStyle(fontSize: 15)),
+            ),
+          ),
+        ),
       ),
     );
   }

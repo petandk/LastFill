@@ -420,9 +420,17 @@ void main() {
       ('en', 'Copy', '🇬🇧'),
       ('ru', 'Копировать', '🇷🇺'),
     ]) {
-      f.model.setLanguage(lang);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      expect(find.text(flag), findsOneWidget);
+      for (final all in ['🇪🇸', '🇬🇧', '🇷🇺']) {
+        expect(find.text(all), findsOneWidget);
+      }
+      await tester.tap(find.byKey(Key('language-$lang')));
+      await tester.pumpAndSettle();
+      expect(f.model.settings.lang, lang);
+      final faded = find.ancestor(
+        of: find.text(flag),
+        matching: find.byType(Opacity),
+      );
+      expect(tester.widget<Opacity>(faded.first).opacity, 1, reason: flag);
       await tester.longPressAt(
         tester.getTopLeft(find.byKey(const Key('text'))) + const Offset(30, 20),
       );

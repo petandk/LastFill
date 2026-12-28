@@ -1,7 +1,6 @@
 /// Every text in the app. test/strings_test.dart checks that no language misses one.
 const strings = <String, Map<String, String>>{
   'es': {
-    'brandSub': 'Puente HID',
     'bleReady': 'Listo',
     'blePairing': 'Emparejando',
     'bleLinked': 'Conectado',
@@ -142,7 +141,6 @@ const strings = <String, Map<String, String>>{
     'kbOld': 'español antiguo de Mac',
   },
   'en': {
-    'brandSub': 'HID Bridge',
     'bleReady': 'Ready',
     'blePairing': 'Pairing',
     'bleLinked': 'Linked',
@@ -281,7 +279,6 @@ const strings = <String, Map<String, String>>{
     'kbOld': 'older Mac Spanish',
   },
   'ru': {
-    'brandSub': 'HID Мост',
     'bleReady': 'Готов',
     'blePairing': 'Пара',
     'bleLinked': 'Связь',
