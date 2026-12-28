@@ -128,6 +128,9 @@ class _ShellState extends State<Shell> {
   }
 }
 
+/// Flag of the app's language.
+const _flags = {'es': '🇪🇸', 'en': '🇬🇧', 'ru': '🇷🇺'};
+
 class _Header extends StatelessWidget {
   const _Header(
     this.m,
@@ -179,12 +182,26 @@ class _Header extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'LastFill',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: p.text,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    spacing: 6,
+                    children: [
+                      Text(
+                        'LastFill',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          color: p.text,
+                        ),
+                      ),
+                      ExcludeSemantics(
+                        child: Text(
+                          _flags[m.settings.lang] ?? '',
+                          style: const TextStyle(fontSize: 15),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 Text(

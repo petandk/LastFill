@@ -408,20 +408,21 @@ void main() {
     await tester.pump(const Duration(seconds: 6));
   });
 
-  testWidgets('the copy and paste menu follows the app language', (
+  testWidgets('the flag and the copy menu follow the app language', (
     tester,
   ) async {
     final f = Fake(tester);
     await f.start(settings: pairedSettings()..mode = SendMode.text);
     f.model.text.text = 'hola';
     await tester.pump();
-    for (final (lang, copy) in [
-      ('es', 'Copiar'),
-      ('en', 'Copy'),
-      ('ru', 'Копировать'),
+    for (final (lang, copy, flag) in [
+      ('es', 'Copiar', '🇪🇸'),
+      ('en', 'Copy', '🇬🇧'),
+      ('ru', 'Копировать', '🇷🇺'),
     ]) {
       f.model.setLanguage(lang);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text(flag), findsOneWidget);
       await tester.longPressAt(
         tester.getTopLeft(find.byKey(const Key('text'))) + const Offset(30, 20),
       );
