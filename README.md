@@ -6,7 +6,7 @@
 <img src="https://img.shields.io/badge/languages-ES_·_EN_·_RU-6366F1?style=for-the-badge" alt="Languages: Spanish, English, Russian">
 </p>
 
-Do you keep your passwords in LastPass on your phone, but need to log in on a computer where you can't install it?
+Do you keep your passwords in a password manager on your phone, but need to log in on a computer where you can't install it?
 **LastFill types the login for you.** Nothing is installed on the computer.
 
 <p align="center"><img src="images/how.png" alt="1. Phone: fill and tap Send. 2. Dongle: receives it over encrypted Bluetooth. 3. Computer: gets typed text."></p>
@@ -21,7 +21,8 @@ Do you keep your passwords in LastPass on your phone, but need to log in on a co
 
 ## 🧰 What you need
 
-- An **Android phone** (Android 13 or newer) with **LastPass**.
+- An **Android phone** (Android 13 or newer) with your **password manager**.
+  It should work with any that supports Android autofill, such as Bitwarden, 1Password or Google Password Manager. So far only **LastPass** has been tested.
 - A **LilyGO T-Dongle-S3**: a USB stick with a small screen, a light and one button.
 - A computer with **Chrome** or **Edge**, only to prepare the dongle the first time.
 
@@ -90,7 +91,7 @@ The dongle has to know which keyboard language the computer uses, or symbols lik
 
 1. Plug the dongle into the computer.
 2. On the computer, **click the box where the login goes**.
-3. In the app, fill the login with LastPass and tap **Send**.
+3. In the app, fill the login with your password manager and tap **Send**. You can also type it yourself.
 
 > [!WARNING]
 > The dongle types wherever the cursor is. Look at the computer before you tap **Send**, so your password doesn't end up in a chat.
@@ -188,4 +189,4 @@ The keyboard tables come from Unicode CLDR and xkeyboard-config data: `python fi
 
 [MIT](LICENSE): you can use, change and share it if you keep the credit. Parts made by others are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-LastFill is an independent project. It is not made or endorsed by LastPass, LilyGO or Espressif.
+LastFill is an independent project. It is not made or endorsed by LastPass, any other password manager, LilyGO or Espressif.
